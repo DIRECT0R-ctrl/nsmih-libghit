@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>flashcards</title>
+</head>
+<body>
+
+<h1>flashcards</h1>
+
+<label>question</label>
+<input id="question"><br><br>
+
+<label>reponse</label>
+<input id="answer"><br><br>
+
+<button id="add">dd flashcard</button>
+
+<div id="list"></div>
+
+<script>
+  function getCards() {
+    let data = localStorage.getItem("flashcards_test");
+    if (!data) {
+      return [];
+    }
+    return JSON.parse(data);
+  }
+
+  function saveCards(cards) {
+    localStorage.setItem("flashcards_test", JSON.stringify(cards));
+  }
+
+  function showCards() {
+    let cards = getCards();
+    let list = document.getElementById("list");
+    let text = "";
+    for (let i = 0; i < cards.length; i++) {
+      text += "Q: " + cards[i].question + "\n";
+      text += "A: " + cards[i].answer + "\n";
+      text += "--------------------\n";
+    }
+    list.textContent = text;
+  }
+
+  document.getElementById("add").onclick = function() {
+    let qInput = document.getElementById("question");
+    let aInput = document.getElementById("answer");
+    let q = qInput.value;
+    let a = aInput.value;
+
+    if (!q || !a) {
+      return;
+    }
+
+    let cards = getCards();
+    let card = { question: q, answer: a };
+    cards.push(card);
+    saveCards(cards);
+    qInput.value = "";
+    aInput.value = "";
+    showCards();
+  };
+
+  showCards();
+</script>
+
+</body>
+</html>
